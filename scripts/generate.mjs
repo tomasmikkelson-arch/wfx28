@@ -359,7 +359,10 @@ function home(t) {
         ${roundBtn(t.hero.write, 'data-popup-open="contact" aria-haspopup="dialog"', 'hero__write')}
       </div>
       <p class="hero__role container" data-hero-fade>${t.hero.role}</p>
-      <div class="container hero__frame-wrap"><div class="hero__frame" aria-hidden="true"></div></div>
+      <div class="container hero__frame-wrap"><div class="hero__frame" aria-hidden="true"></div>
+        <div class="hero__socials" aria-label="${t.hero.follow}">${site.socials
+          .map((s) => `<a href="${s.url}" target="_blank" rel="noopener" aria-label="${s.label}">${s.id === 'facebook' ? icons.facebookOutline : icons.linkedin}</a>`)
+          .join('')}</div></div>
     </section>
 
     <section class="bio" id="biography" aria-labelledby="bio-title">

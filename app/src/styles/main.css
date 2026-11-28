@@ -589,3 +589,12 @@ b, strong { font-weight: 700; }
 }
 
 .status__code { font-size: 0.75rem; color: #b0adbd; }
+
+/* Social icons inside the hero frame — mobile/tablet only (desktop has the Follow-me column) */
+.hero__socials { display: none; }
+@media (max-width: 900px) {
+  .hero__socials { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; gap: 18px; padding-top: 6px; }
+  .hero__socials a { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; color: var(--ink); background: #fff; box-shadow: 0 8px 20px -10px rgba(125, 113, 247, 0.6), inset 0 0 0 1.5px #e4e1f7; transition: background 0.3s, color 0.3s; }
+  .hero__socials a:active, .hero__socials a:hover { background: var(--purple); color: #fff; }
+  .hero__socials svg { width: 22px; height: 22px; }
+}
