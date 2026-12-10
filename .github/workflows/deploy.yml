@@ -16,8 +16,8 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     env:
-      # '/wfx28/' for https://<user>.github.io/wfx28/. Set repo variable SITE_BASE to '/' when using a custom domain.
-      BASE: ${{ vars.SITE_BASE || '/wfx28/' }}
+      # Site is served from the custom domain root; set repo variable SITE_BASE to override.
+      BASE: ${{ vars.SITE_BASE || '/' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -34,4 +34,5 @@ jobs:
           publish_dir: ./dist
           publish_branch: gh-pages
           force_orphan: true
+          cname: isychenko.com
           commit_message: 'Deploy ${{ github.sha }}'
